@@ -1,0 +1,7 @@
+{
+  "interface": {
+    "display_name": "Natural Writing",
+    "short_description": "Edit, draft or audit prose for natural voice and accuracy.",
+    "default_prompt": "Use $natural-writing to edit this draft with minimal changes and preserved claims."
+  }
+}
