@@ -17,9 +17,13 @@ Ask for a shorter message and you might get this edit.
 
 You just saved six words and picked up an extra shift.
 
+**Shorten the message. Keep the deal.** [Watch the 22-second example](https://raw.githubusercontent.com/TheGusishere/natural-writing/main/docs/natural-writing-demo.mp4)
+
 Natural Writing is a skill for **Claude Code, Codex, and GitHub Copilot CLI**. It cuts stock AI phrasing and checks that your facts, voice, and promises survive the edit.
 
 ## Install
+
+[Prefer a plugin?](#install-as-a-plugin) Choose one method to avoid duplicate skills.
 
 Paste this into your agent.
 
@@ -42,6 +46,26 @@ Choose project scope if prompted. Start a new session in that project.
 - **Copilot CLI** · Ask it to load `natural-writing`.
 
 [Try in chat](docs/install.md#try-in-chat) · [Manual install](docs/install.md#without-nodejs) · [Troubleshooting](docs/install.md#check-that-it-loaded)
+
+### Install as a plugin
+
+These commands add this repository as a marketplace and install Natural Writing for your user account.
+
+**Claude Code** · Run these in your terminal.
+
+```sh
+claude plugin marketplace add TheGusishere/natural-writing
+claude plugin install natural-writing@gus-writing
+```
+
+**Codex CLI** · Run these in your terminal.
+
+```sh
+codex plugin marketplace add TheGusishere/natural-writing
+codex plugin add natural-writing@gus-writing
+```
+
+Start a fresh session. In Claude Code, type `/natural-writing:natural-writing`. In Codex, open `/skills` and select Natural Writing. [Verify or remove the plugin](docs/install.md#plugin-installation).
 
 ## How to use it
 

@@ -1,0 +1,21 @@
+{
+  "name": "natural-writing",
+  "icon": "./assets/icon.png",
+  "version": "1.5.1+delivery.2",
+  "description": "Edit AI drafts in your own voice. Cut filler while keeping exact quotes, numbers, deadlines, and conditions intact.",
+  "author": {
+    "name": "Gustavo Samudio",
+    "url": "https://github.com/TheGusishere"
+  },
+  "homepage": "https://github.com/TheGusishere/natural-writing#readme",
+  "repository": "https://github.com/TheGusishere/natural-writing",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "voice",
+    "ai-writing",
+    "anti-slop",
+    "copyediting"
+  ]
+}

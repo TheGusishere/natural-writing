@@ -1,6 +1,6 @@
 # Install Natural Writing
 
-Choose one method per project. The skill uses your agent’s model. You can edit with your current account. Python is optional.
+Choose a project skill or a user-level plugin. Both load the same writing instructions and use your agent’s model. Python is optional.
 
 ## With the skills CLI
 
@@ -17,6 +17,33 @@ If you’d like to name the app up front, append one of these [agent options](ht
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)** uses `-a github-copilot`. Ask it to load `natural-writing` and look for the successful skill call.
 
 Choose project scope if prompted. Review where the installer will write before confirming. The CLI can use the shared `.agents/skills/` directory for Codex and Copilot. A linked folder is normal if you choose symlinks.
+
+## Plugin installation
+
+Follow the [plugin commands](../README.md#install-as-a-plugin) for your app. The marketplace is maintained in this repository. You can inspect its [Claude](../.claude-plugin/marketplace.json) and [Codex](../.agents/plugins/marketplace.json) entries before installing.
+
+Open a new session in a folder without a project copy. Check for the plugin’s own skill so you know which copy loaded.
+
+- **Claude Code** · Run `claude plugin details natural-writing@gus-writing` in a terminal. Look for one skill named `natural-writing`. In the session, type `/natural-writing:natural-writing` and try the [shift swap](../README.md#edit-a-draft).
+- **Codex** · Run `codex plugin list --marketplace gus-writing --json` in a terminal. Look for `natural-writing@gus-writing` with `enabled` set to true. In the session, open `/skills` and look for `natural-writing:natural-writing`.
+
+If an app doesn’t recognize the plugin commands, use the [project install](#with-the-skills-cli). Installing the plugin leaves the optional checker server disabled.
+
+To uninstall, run only the pair for your app. The second command removes this marketplace from your account on this device.
+
+**Claude Code**
+
+```sh
+claude plugin uninstall natural-writing@gus-writing
+claude plugin marketplace remove gus-writing
+```
+
+**Codex**
+
+```sh
+codex plugin remove natural-writing@gus-writing
+codex plugin marketplace remove gus-writing
+```
 
 ## Try in chat
 

@@ -1,6 +1,6 @@
 ---
 name: natural-writing
-description: "Edit, draft or audit prose for natural voice and accuracy."
+description: "Edit AI drafts, write from notes, or check a rewrite for changes in meaning. Cut filler while preserving the writer’s voice, exact quotes, numbers, deadlines, and conditions."
 metadata:
   version: "1.5.1+delivery.2"
 ---

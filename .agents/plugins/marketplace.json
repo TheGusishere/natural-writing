@@ -1,0 +1,20 @@
+{
+  "name": "gus-writing",
+  "interface": {
+    "displayName": "Writing by Gustavo Samudio"
+  },
+  "plugins": [
+    {
+      "name": "natural-writing",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

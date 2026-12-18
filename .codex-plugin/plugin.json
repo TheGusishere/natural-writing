@@ -1,0 +1,36 @@
+{
+  "name": "natural-writing",
+  "version": "1.5.1+delivery.2",
+  "description": "Edit AI drafts in your own voice. Cut filler while keeping exact quotes, numbers, deadlines, and conditions intact.",
+  "author": {
+    "name": "Gustavo Samudio",
+    "url": "https://github.com/TheGusishere"
+  },
+  "homepage": "https://github.com/TheGusishere/natural-writing#readme",
+  "repository": "https://github.com/TheGusishere/natural-writing",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "voice",
+    "ai-writing",
+    "anti-slop",
+    "copyediting"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Natural Writing",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "brandColor": "#B93420",
+    "shortDescription": "Edit AI drafts without changing the deal.",
+    "longDescription": "Edit AI drafts in your own voice. Cut filler while keeping exact quotes, numbers, deadlines, and conditions intact.",
+    "developerName": "Gustavo Samudio",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Shorten my message. Keep the conditions and the deadline.",
+      "Check this rewrite for changes to facts or promises.",
+      "Give me two ways to say this in my own voice."
+    ]
+  }
+}

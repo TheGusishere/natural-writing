@@ -1,0 +1,17 @@
+{
+  "name": "gus-writing",
+  "metadata": {
+    "description": "Writing and editing tools by Gustavo Samudio."
+  },
+  "owner": {
+    "name": "Gustavo Samudio",
+    "url": "https://github.com/TheGusishere"
+  },
+  "plugins": [
+    {
+      "name": "natural-writing",
+      "source": "./",
+      "description": "Edit AI drafts in your own voice. Cut filler while keeping exact quotes, numbers, deadlines, and conditions intact."
+    }
+  ]
+}
