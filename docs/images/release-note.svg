@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="363" viewBox="0 0 480 256" role="img" aria-labelledby="title description">
+  <title id="title">A release note in ten words</title>
+  <desc id="description">The original announces a new way to download a month of invoices. An editor strikes the stock introduction and underlines the output format in the shorter version. Both texts stay visible.</desc>
+  <style>
+    .heading { font: 700 15px Arial, Helvetica, sans-serif; letter-spacing: 1.5px }
+    .count { font: 15px Arial, Helvetica, sans-serif; fill: #465260 }
+    .copy { font: 25px Georgia, 'Times New Roman', serif; fill: #102634 }
+    .pencil { stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @media (prefers-reduced-motion: no-preference) {
+      .stroke { stroke-dasharray: 1; animation: draw .65s .45s ease-out backwards }
+      .underline { stroke-dasharray: 1; animation: draw .55s 1.55s ease-out backwards }
+      @keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+    }
+  </style>
+  <rect width="480" height="256" rx="5" fill="#fffbf3"/>
+  <rect x=".75" y=".75" width="478.5" height="254.5" rx="5" fill="none" stroke="#dbd6cc" stroke-width="1.5"/>
+  <text x="23" y="30" class="heading" fill="#9d3323">BEFORE</text>
+  <text x="455" y="30" text-anchor="end" class="count">19 words</text>
+  <g class="copy">
+    <text x="23" y="62" textLength="340" lengthAdjust="spacingAndGlyphs">We’re excited to announce that</text>
+    <text x="23" y="91" textLength="392" lengthAdjust="spacingAndGlyphs">you can now download a full month</text>
+    <text x="23" y="120" textLength="347" lengthAdjust="spacingAndGlyphs">of invoices in a single CSV file.</text>
+  </g>
+  <path class="pencil stroke" pathLength="1" d="M19 55Q161 50 370 54L342 56Q232 54 155 56" stroke="#c63220" stroke-width="2.15"/>
+  <path d="M23 142H456" stroke="#cfc9bc" stroke-width="1.3"/>
+  <text x="23" y="171" class="heading" fill="#155d4f">AFTER</text>
+  <text x="455" y="171" text-anchor="end" class="count">10 words</text>
+  <g class="copy">
+    <text x="23" y="201" textLength="357" lengthAdjust="spacingAndGlyphs">You can now download a month’s</text>
+    <text x="23" y="230" textLength="224" lengthAdjust="spacingAndGlyphs">invoices in one CSV.</text>
+  </g>
+  <path class="pencil underline" pathLength="1" d="M148 236Q204 232 243 236L228 238" stroke="#15745e" stroke-width="2.7"/>
+</svg>

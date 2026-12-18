@@ -51,6 +51,33 @@ JSON
 
 Only `candidate` is mandatory. Words are separated by whitespace. Use `required` for exact phrases. A standalone line must occur exactly once. Use a real JSON newline escape inside the candidate. Review a suggested layout change before using it. A clean result cannot verify permission, factual accuracy or a writer’s intent.
 
+## Check a missing condition
+
+In the [opening example](../README.md), a six-word cut turns a shift swap into an offer to work Saturday. You can catch that change without calling a model. From a checkout, pass both versions to `meaning.py`.
+
+```sh
+python3 -B skills/natural-writing/scripts/meaning.py <<'JSON'
+{
+  "source": "I can cover Saturday if you take my Friday shift.",
+  "candidate": "I can cover Saturday."
+}
+JSON
+```
+
+The helper flags three changes.
+
+- `perspective` flags the missing “you” and “my.”
+- `time_or_units` flags the missing Friday.
+- `conditions` flags the missing “if” clause. That’s the part that makes this a trade.
+
+Now change only the candidate to `I can cover Saturday if you take my Friday shift.` and rerun the command.
+
+```json
+{"semantic_review_required": true, "findings": []}
+```
+
+The helper compares text patterns. It can miss a change in who’s covering which shift. Read the two sentences side by side before sending. A valid comparison exits with code 0 even when there are findings. The [meaning review guide](../skills/natural-writing/references/meaning.md) explains how to protect a specific phrase or line.
+
 ## Optional MCP tool
 
 Register a local stdio server named `delivery` in your agent’s MCP settings. Replace both paths below with absolute paths on your machine. Point the second path at the installed skill. Enable only `check_delivery` on this server.

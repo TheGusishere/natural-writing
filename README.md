@@ -1,107 +1,194 @@
-# Natural Writing
+<h1 align="center">
+  <img src="docs/images/natural-writing.webp" width="740" alt="Natural Writing">
+</h1>
 
-An editing skill for Claude Code, Codex, and Copilot CLI. Keep the line only you would send.
+<p align="center">
+  <a href="#install"><strong>Install</strong></a> ·
+  <a href="#how-to-use-it">Usage</a> ·
+  <a href="#before-and-after">Examples</a> ·
+  <a href="#benchmarks">Benchmarks</a>
+</p>
 
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/images/keep-this-line-mobile.svg">
-  <img src="docs/images/keep-this-line.svg" width="100%" alt="A marked-up thank-you note. Cut “I just wanted to send a quick note.” Keep “Thanks for covering my shift yesterday. I owe you a very good sandwich.”">
-</picture>
+**For anyone who’s read an AI rewrite and thought, “I didn’t say that.”**
 
-<a name="install"></a>**Install** in your project with [Node.js 22.20+](https://nodejs.org/).
+Ask for a shorter message and you might get this edit.
+
+> I can cover Saturday ~~if you take my Friday shift.~~
+
+You just saved six words and picked up an extra shift.
+
+Natural Writing is a skill for **Claude Code, Codex, and GitHub Copilot CLI**. It cuts stock AI phrasing and checks that your facts, voice, and promises survive the edit.
+
+## Install
+
+Paste this into your agent.
+
+```text
+Install the GitHub skill
+TheGusishere/natural-writing
+in this project only.
+```
+
+Or run this in your project with [Node.js 22.20+](https://nodejs.org/).
 
 ```sh
 npx skills add TheGusishere/natural-writing
 ```
 
-[Manual install](docs/install.md#without-nodejs) · [Try in chat](#try-the-sandwich-test) · [Test results](docs/evaluation.md)
+Choose project scope if prompted. Start a new session in that project.
 
-Choose your agent and project scope if prompted. **Open a new session** in that project. [Check that it loaded](docs/install.md#check-that-it-loaded).
+- **Claude Code** · `/natural-writing`
+- **Codex** · `$natural-writing`
+- **Copilot CLI** · Ask it to load `natural-writing`.
 
-- In **Claude Code**, type `/natural-writing`.
-- In **Codex**, type `$natural-writing`.
-- In **Copilot CLI**, ask to load `natural-writing` and look for a successful skill call.
+[Try in chat](docs/install.md#try-in-chat) · [Manual install](docs/install.md#without-nodejs) · [Troubleshooting](docs/install.md#check-that-it-loaded)
 
-<details>
-<summary><strong>Ask your agent to install it for you</strong></summary>
+## How to use it
 
-If your agent can work with project files, paste this request.
+Copy a prompt into your agent and compare the result with the example below it.
+
+### Edit a draft
 
 ```text
-Install TheGusishere/natural-writing
-from GitHub in this project only.
-Show me the destination first.
-Leave any existing copy alone.
-Tell me how to use it here.
+Shorten this text for work.
+Give me just the message.
+
+Just a heads-up that I can
+cover Saturday if you take
+my Friday shift.
 ```
+
+> I can cover Saturday if you take my Friday shift.
+
+This cuts “Just a heads-up that” and keeps the trade. [See what the local checker flags.](docs/checker.md#check-a-missing-condition)
+
+### Write from notes
+
+```text
+Draft a text for my client.
+The shoot is still at 5.
+Meet at the stage door
+on 8th instead of the
+box office.
+Keep it under 20 words.
+```
+
+> See you at 5! Let’s meet at the stage door on 8th instead of the box office.
+
+### Check a claim
+
+```text
+Run a Meaning Check.
+Can I support this claim?
+
+15 of 24 survey respondents
+preferred Mondays.
+
+I wrote “Most members
+prefer Mondays.”
+```
+
+> “Most members” extends the result to the whole group. The survey supports “15 of 24 respondents preferred Mondays.”
+
+## Before and after
+
+**A release note**
+
+<img src="docs/images/release-note.svg" width="640" alt="Before, 19 words. We’re excited to announce that you can now download a full month of invoices in a single CSV file. After, 10 words. You can now download a month’s invoices in one CSV.">
+
+**A text to a friend**
+
+> Just wanted to let you know that I made it home in one piece. The lasagna did not.
+
+I made it home in one piece. The lasagna did not.
+
+**A project update**
+
+> We’re currently anticipating that we’ll be in a position to give you a repair estimate by Tuesday.
+
+We expect to have a repair estimate for you by Tuesday.
+
+<details>
+<summary><strong>What if the original already works?</strong></summary>
+
+> Te guardé un plato. Está en el horno.
+
+Keep both sentences. Someone saved you a plate and told you where to find it.
 
 </details>
 
-## Try the sandwich test
+## Which one sounds like you?
 
-Paste the note below into your agent. **Using a regular chat?** First paste the [core instructions](skills/natural-writing/SKILL.md), starting at the “Natural Writing” heading. You can try the edit without installing the extra files or checker.
+“Make it sound more like me” is hard to explain. Sometimes it’s easier to pick a sentence.
 
 ```text
-Tighten this note to a coworker.
-Keep the last sentence exactly.
-Give me just the text.
-
-I just wanted to send a quick note.
-Thanks for covering my shift yesterday.
-I owe you a very good sandwich.
+Invite my brother for soup
+at 7. His green bowl is
+still here. Write two texts.
+Change only which detail
+comes first. Let me choose
+before you explain.
 ```
 
-**One good edit**
+**A.** Soup at 7? Your green bowl’s still here.
 
-> Thanks for covering my shift yesterday. I owe you a very good sandwich.
+**B.** Your green bowl’s still here. Soup at 7?
 
-If the sandwich turns into “I really appreciate your help,” the edit missed the point.
-
-## Would you send it?
-
-Your client wants to know when their photos will be ready. You’re **aiming for Friday** if they pick their favorites by Wednesday. Which message can you send?
-
-**A.** I’ll have your gallery ready Friday if you pick your favorites by Wednesday.
-
-**B.** I’m aiming to have your gallery ready Friday if you pick your favorites by Wednesday.
+Pick either, mix them, or reject both. The skill waits for your choice before explaining the difference.
 
 <details>
-<summary><strong>Which one promises Friday?</strong></summary>
+<summary><strong>Would your friends guess your pick?</strong></summary>
 
-**B** keeps the estimate. In A, “I’ll have” turns Friday into a guarantee. You could check every date in that message and still miss the change.
+Try this [blind voice test](skills/natural-writing/references/choices.md#would-my-friends-know) with five fictional messages.
 
-Try a [Meaning Check](skills/natural-writing/references/meaning.md) on your next edit.
+```text
+Use five new situations.
+Write two texts for each.
+Let me pick in private.
+Shuffle the options for a
+friend. Hide my picks until
+I share their guesses.
+Then score the game.
+```
 
-> Compare my draft with the source. Quote anything that changes who’s responsible, how certain we are, or what has to happen first. Show me the smallest fix.
+You decide what to share. The score just counts how often your friend guessed your pick.
 
 </details>
 
-## What else can it do?
+If a preference sticks, you can carry it across apps with a [Voice Passport](skills/natural-writing/references/passport.md). You approve each rule and where it applies. No profile is required.
 
-Draft from a brief, edit a paragraph, or flag a problem without rewriting anything. You can protect an exact quote, a citation, or everything outside one sentence.
+## What it catches
 
-| Writing task | Try asking |
-| --- | --- |
-| A report | “15 of 24 respondents chose Monday. My draft says most members did. Which claim can I make?” |
-| A booking email | “Read ‘I can hold Thursday once you confirm’ as a new customer. Is Thursday booked yet? What would you do next?” |
-| A note in Spanish | “Acorta esto para mi hermana. Conserva ‘te guardé un plato’ tal cual. Quería avisarte que te guardé un plato por si llegas tarde.” |
-| A post that sounds a little off | “Give me two openings with the same facts. Change just how we start. Let me choose before you explain.” |
+- **A promise you didn’t make.** “We’re aiming for Friday” becomes “We’ll deliver Friday.” Ask for a [Meaning Check](skills/natural-writing/SKILL.md#meaning-check).
+- **A quote that got polished.** Use [Keep This Line](skills/natural-writing/SKILL.md#keep-this-line) to preserve the exact words and punctuation, even if the grammar looks odd.
+- **A booking that sounds confirmed.** Give [First Reader](skills/natural-writing/SKILL.md#first-reader) just the email in a fresh session. Ask what’s booked, what’s on hold, and who needs to reply.
+- **A word limit missed on the last edit.** Run the [local checker](docs/checker.md) on the final text. It also checks exact phrases and line breaks.
 
-**Want a fresh reader?** Give a new session just the draft. Ask [First Reader](skills/natural-writing/SKILL.md#first-reader) what the recipient would think you promised. Compare that reading with your brief.
+## Benchmarks
 
-**Want it to sound more like you?** Share an edit you liked and one you rejected. Ask for [two versions of a fresh sentence](skills/natural-writing/references/choices.md). Mix them or reject both. An optional [Voice Passport](skills/natural-writing/references/passport.md) lets you reuse just the preferences you approve, by language and context.
+We tested two versions of Natural Writing on the same 90 synthetic briefs in GitHub Copilot CLI. Two AI reviewers scored the drafts. A draft counted as usable if both judged it ready or a minor edit away.
 
-## How did it do?
+| Version | Usable | Points |
+| --- | ---: | ---: |
+| **Current** | **80 / 90** | **627 / 720** |
+| Earlier | 71 / 90 | 543 / 720 |
 
-**80 of 90 drafts** were ready to send or a minor edit away, up from **71** with the previous version. Two AI reviewers had to agree that a draft met that bar. We used synthetic briefs and one model in Copilot CLI. We haven’t measured human preference.
+Four drafts in the current version missed a mechanical requirement. Six more passed the mechanical checks and still needed work. One edit turned the date of a weather update into the date of the event.
 
-The useful part is [what went wrong on the other ten](docs/evaluation.md#where-the-ten-drafts-fell-short). Six met every mechanical requirement and still needed work.
+These are AI ratings from one hosted setup. We haven’t measured human preference.
 
-For a hard word limit, an exact quote, or a line that must stand alone, use the [optional local checker](docs/checker.md). A draft can pass every rule and still get the story wrong.
+[See the exact versions, head-to-head results, and scoring method](docs/evaluation.md).
 
-## Did it cut your best line?
+## What’s inside
 
-[Report a bad edit](https://github.com/TheGusishere/natural-writing/issues/new?title=An%20edit%20changed%20a%20detail&body=Use%20a%20fictional%20example.%20Omit%20names%20and%20private%20details.%0A%0A%23%23%20Draft%0A%0A%23%23%20What%20I%20asked%20for%0A%0A%23%23%20What%20I%20got%0A%0A%23%23%20What%20should%20have%20stayed%0A%0A%23%23%20App%20and%20model%20%28if%20known%29%0A) with a fictional draft, the instruction, the result, and the line you’d restore. Leave out real names and client details.
+- [Writing instructions](skills/natural-writing/SKILL.md) for editing, drafting, and reviewing.
+- [Local tools](skills/natural-writing/scripts) for exact quotes, word counts, line breaks, and changes in meaning worth reviewing.
+- [Offline tests](tests/test_install.py) for the installer and checker.
 
-Your agent supplies the model. There’s no extra API key. The checker runs locally. Your provider’s data policy still applies to chat. [Privacy](skills/natural-writing/PRIVACY.md)
+Your agent supplies the model. No extra API key or saved profile is required. The Python tools run locally. Your chat follows your provider’s data policy.
 
-[Install](#install) · [Full evaluation](docs/evaluation.md) · [Credits and third-party notices](skills/natural-writing/THIRD_PARTY_NOTICES.md) · [MIT license](LICENSE)
+## Did it get an edit wrong?
+
+[Show us the sentence](https://github.com/TheGusishere/natural-writing/issues/new?title=An%20edit%20changed%20a%20detail&body=Use%20a%20fictional%20example.%20Omit%20names%20and%20private%20details.%0A%0A%23%23%20Draft%0A%0A%23%23%20What%20I%20asked%20for%0A%0A%23%23%20What%20I%20got%0A%0A%23%23%20What%20should%20have%20stayed%0A%0A%23%23%20App%20and%20model%20%28if%20known%29%0A). Use a fictional example. Include your request, what came back, and the words you’d put back in.
+
+[Install](#install) · [Privacy](skills/natural-writing/PRIVACY.md) · [Credits and notices](skills/natural-writing/THIRD_PARTY_NOTICES.md) · [MIT license](LICENSE)
