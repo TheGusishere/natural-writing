@@ -4,7 +4,38 @@ The command-line checker and the optional MCP server use the same Python code. B
 
 ## Direct check
 
-From the root of this repository, pass one JSON object on standard input.
+The last line of a ticket email needs to stand on its own. This draft gets the words right and the layout wrong. Run this in a macOS or Linux shell from the root of a checkout.
+
+**Installed the skill in your project?** Replace `skills/natural-writing/` in the commands with the folder your installer printed, such as `.agents/skills/natural-writing/`, `.claude/skills/natural-writing/`, or `.github/skills/natural-writing/`. Run the commands from that project.
+
+```sh
+python3 -B skills/natural-writing/scripts/delivery.py <<'JSON'
+{
+  "candidate": "Doors open at six. Bring your pass.",
+  "max_words": 12,
+  "standalone": ["Bring your pass."]
+}
+JSON
+```
+
+The checker exits with code 1. Its suggested preview reads
+
+```text
+Doors open at six.
+Bring your pass.
+```
+
+It leaves your draft untouched. Review the suggestion, replace the space before “Bring” with `\n` in the JSON string, and run it again. The corrected seven-word draft returns
+
+```json
+{"words": 7, "issues": [], "semantic_review_required": true}
+```
+
+Exit code 0 means the supplied rules passed. Code 1 means there’s an issue to review. Code 2 means the input was invalid. If the doors actually open at seven, this check will still pass. Confirm the facts separately.
+
+## Protect an exact quote
+
+Pass one JSON object on standard input. Include the punctuation and quotation marks you want to preserve.
 
 ```sh
 python3 -B skills/natural-writing/scripts/delivery.py <<'JSON'
@@ -18,7 +49,7 @@ python3 -B skills/natural-writing/scripts/delivery.py <<'JSON'
 JSON
 ```
 
-Only `candidate` is mandatory. Words are separated by whitespace. Put a protected quote in `required` with its punctuation and quotation marks. A standalone line must occur exactly once. Use a real JSON newline escape inside the candidate. Review a suggested layout change before using it. A clean result cannot verify permission, factual accuracy or a writer’s intent.
+Only `candidate` is mandatory. Words are separated by whitespace. Use `required` for exact phrases. A standalone line must occur exactly once. Use a real JSON newline escape inside the candidate. Review a suggested layout change before using it. A clean result cannot verify permission, factual accuracy or a writer’s intent.
 
 ## Optional MCP tool
 
@@ -35,10 +66,23 @@ Register a local stdio server named `delivery` in your agent’s MCP settings. R
 }
 ```
 
-For a single Copilot CLI session on macOS or Linux, run this from a project with the skill installed in `.github/skills`.
+For a single Copilot CLI session on macOS or Linux, run these commands from your project. Set `skill` to the installed folder. For a manual Copilot install, use `.github/skills/natural-writing` instead.
 
 ```sh
-copilot --additional-mcp-config "$(python3 -c 'import json, pathlib, sys; print(json.dumps({"mcpServers":{"delivery":{"type":"local","command":sys.executable,"args":["-B",str(pathlib.Path(".github/skills/natural-writing/scripts/delivery_stdio.py").resolve())],"tools":["check_delivery"]}}}))')"
+skill=".agents/skills/natural-writing"
+config=$(python3 - "$skill" <<'PYTHON'
+import json, pathlib, sys
+server = (pathlib.Path(sys.argv[1]) / "scripts/delivery_stdio.py").resolve(strict=True)
+print(json.dumps({"mcpServers": {"delivery": {
+    "type": "local",
+    "command": sys.executable,
+    "args": ["-B", str(server)],
+    "tools": ["check_delivery"]
+}}}))
+PYTHON
+) && copilot --additional-mcp-config "$config"
 ```
 
 Ask your agent to load Natural Writing and check a draft. Inspect the tool call. Does the candidate match the actual final answer? Does the protected text match the original brief? If either changed, run the direct check again.
+
+[Installation paths](install.md) · [What happened when we tested the checker](evaluation.md#did-the-agent-actually-use-the-checker) · [Back to Natural Writing](../README.md)

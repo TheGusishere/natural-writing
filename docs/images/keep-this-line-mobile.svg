@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="224" viewBox="0 0 420 224" role="img" aria-labelledby="title desc">
+  <title id="title">Keep the sandwich</title>
+  <desc id="desc">An editor crossed out the generic first sentence and highlighted the promise of a very good sandwich.</desc>
+  <defs>
+    <pattern id="rules" x="0" y="13" width="18" height="37" patternUnits="userSpaceOnUse">
+      <path d="M0 0.5H18" stroke="#c4d6ce" stroke-width="1.25"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff8e6"/>
+  <rect width="100%" height="100%" fill="url(#rules)"/>
+  <path d="M16 0V224" stroke="#eab09b" stroke-width="1.5"/>
+  <path fill="#ffdc68" opacity=".85" d="M24 100L301 98L334 99L331 105L335 119L156 121L25 122L28 114Z"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#183e39">
+    <text x="29" y="43" textLength="316" lengthAdjust="spacingAndGlyphs" fill="#525951">I just wanted to send a quick note.</text>
+    <text x="29" y="80" textLength="364" lengthAdjust="spacingAndGlyphs">Thanks for covering my shift yesterday.</text>
+    <text x="29" y="117" textLength="298" lengthAdjust="spacingAndGlyphs">I owe you a very good sandwich.</text>
+  </g>
+  <g fill="none" stroke="#c54a34" stroke-linecap="round">
+    <path d="M24 38Q142 32 350 36M44 38Q164 38 340 34" stroke-width="2"/>
+  </g>
+  <g transform="translate(146 184) rotate(-8) scale(.94)">
+    <g id="editor-note" fill="none" stroke="#12655b" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-11 -3 Q-62 -8 -62 -64 M-73 -54 L-62 -64 L-54 -49"/>
+      <path d="M0 3Q8 -26 15 -32Q23 -34 14 -21L3 -7Q17 -20 19 -14Q19 -10 6 -7Q8 -7 18 0Q22 2 24 -3
+        M24 -5Q37 -11 34 -15Q31 -18 25 -11Q17 2 29 1Q35 1 41 -7
+        M40 -5Q53 -11 50 -15Q47 -19 41 -11Q34 3 46 1Q53 0 57 -7
+        M61 -16L52 15Q54 5 59 -7Q66 -20 72 -16Q77 -9 66 -2Q59 3 58 -2
+        M86 -27L80 -8 M78 -1L78 0"/>
+    </g>
+  </g>
+  <g transform="translate(276 129) scale(.53)">
+    <g id="sandwich" stroke="#213e39" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M17 158Q67 143 181 141Q228 146 199 155Q136 174 41 166Q8 164 17 158" fill="#c6b994" opacity=".4" stroke="none"/>
+      <path d="M21 116L197 94L196 116Q196 125 185 130L88 165Q77 167 68 162L22 138Q15 132 21 116Z" fill="#dd9858"/>
+      <path d="M22 115L92 91L195 93Q208 99 184 109L85 143Q76 147 68 142L22 123Q16 119 22 115Z" fill="#ffe4af"/>
+      <path d="M24 119L74 141Q80 144 88 140L191 104L191 116L87 155Q79 158 72 154L24 133Z" fill="#ffdc95"/>
+      <path d="M29 112Q11 119 31 123L55 128Q62 127 68 134Q81 145 98 130L151 118Q174 119 182 108Q207 107 195 94Z" fill="#dc553f"/>
+      <path d="M19 108Q2 118 21 119Q33 117 32 124Q35 131 46 124Q57 120 61 130Q63 140 76 136Q80 128 92 132Q101 138 107 129Q105 123 120 125Q131 127 130 119Q128 113 146 117Q159 122 161 111Q166 106 175 109Q187 113 187 102Q191 100 202 100Q218 95 199 87L40 88Z" fill="#92b961"/>
+      <path d="M26 95L189 77L202 93L165 100L145 117L132 111L82 127L49 113L35 116Z" fill="#f4bc47"/>
+      <path d="M23 83L68 108Q77 112 93 107L197 65L198 80Q201 88 185 94L85 127Q75 131 65 124L23 103Q16 100 23 83Z" fill="#ce6447"/>
+      <path d="M19 80L200 55L199 76Q199 83 189 88L88 121Q77 126 66 120L25 100Q14 94 19 80Z" fill="#ffdc98"/>
+      <path d="M15 76Q13 68 20 63L96 32Q108 27 117 30L189 48Q203 51 202 60Q204 70 190 75L90 111Q76 116 64 110L22 90Q14 87 15 76Z" fill="#d79753"/>
+      <path d="M17 75Q14 66 25 62L98 32Q108 28 118 31L190 49Q202 53 200 60Q199 66 187 71L89 104Q77 109 65 103L26 86Q17 83 17 75Z" fill="#f8ce89"/>
+      <path d="M27 72Q30 69 37 68L100 40Q110 37 118 39L181 54Q193 57 184 63L82 97Q75 99 65 93L31 79Q26 77 27 72Z" fill="#ffe6b5" stroke="none"/>
+      <g fill="none" stroke-width="2.1">
+        <path d="M47 76l6 -2m45 7 5 -2m-18 -29 -6 3m59 -3 5 1m8 18 6 -2m-92 15 4 1m48 -13 5 1M91 60l-5 2m48 22 10 -3m-74 14 4 2"/>
+        <path d="M31 97l7 4m22 10 7 3m54 -11 13 -4m46 -13 7 -3m-85 57 9 -4m44 -13 14 -4M47 138l7 3m29 8 6 -2"/>
+      </g>
+      <path d="M103 59q7 3 13 -2" fill="none"/>
+      <path d="M109 58L120 2" stroke-width="3.4"/>
+      <ellipse cx="115" cy="22" rx="16" ry="10.5" transform="rotate(-22 115 22)" fill="#a6b94e"/>
+      <ellipse cx="126" cy="18" rx="4.4" ry="6" transform="rotate(-25 126 18)" fill="#dd5439" stroke-width="2.2"/>
+      <path d="M105 21q1 -3 6 -4" stroke="#fff8d9" fill="none" stroke-width="2.5"/>
+      <path d="M34 46l-12 -9m28 2 -4 -16m120 7 9 -14m6 21 17 -8" stroke="#c94e3a" fill="none" stroke-width="3.2"/>
+      <g fill="#eab366" stroke-width="1.8">
+        <path d="M158 153l6 -4 4 5 -6 2Z M182 145l4 -4 4 3 -3 3Z M47 157l-4 -4 -3 4 3 2Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
